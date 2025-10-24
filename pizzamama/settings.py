@@ -26,7 +26,7 @@ SECRET_KEY = 'dz@fbv@un(c+gbx&$lq5#aw#q=k2a+2q74-5i)2*)m04#a)!_&'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['jrpizzamamadjango3.herokuapp.com']
+ALLOWED_HOSTS = ['jrpizzamama7158-2fde26b0825d.herokuapp.com']
 
 
 # Application definition
