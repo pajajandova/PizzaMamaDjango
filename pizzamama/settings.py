@@ -65,24 +65,24 @@ WSGI_APPLICATION = 'pizzamama.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# Původní LOKÁLNÍ nastavení pro SQLite
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': str(BASE_DIR / 'db.sqlite3'),
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
-# Produkční nastavení pro Heroku
-# Zkusí získat nastavení z proměnné prostředí (DATABASE_URL)
-db_from_env = dj_database_url.config(conn_max_age=600, ssl_require=True)
-
-# Pokud existuje DATABASE_URL, PŘEPÍŠE defaultní nastavení na PostgreSQL
-if db_from_env:
+# LOGIKA PRO PŘEPNUTÍ NA HEROKU
+# Pokud existuje proměnná prostředí DATABASE_URL (tj. jsme na Heroku)
+if os.environ.get('DATABASE_URL'):
+    # Načti konfiguraci z DATABASE_URL
+    db_from_env = dj_database_url.config(
+        conn_max_age=600,
+        ssl_require=True # Heroku PostgreSQL vyžaduje SSL
+    )
+    # Přepiš defaultní databázi na PostgreSQL
     DATABASES['default'].update(db_from_env)
-
-
-# Password validation
-# https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
     {
