@@ -65,7 +65,7 @@ h1 {
     color: white;
     font-size: 9px;
     padding: 3px 8px;
-    display: block;
+    display: inline-block;
     margin-top: 4px;
     border-radius: 8px;
     font-weight: bold;
