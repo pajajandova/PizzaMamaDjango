@@ -72,10 +72,11 @@ DATABASES = {
     }
 }
 
-# Získání URL z proměnné prostředí
-db_from_env = dj_database_url.config(conn_max_age=600)
+# Produkční nastavení pro Heroku
+# Zkusí získat nastavení z proměnné prostředí (DATABASE_URL)
+db_from_env = dj_database_url.config(conn_max_age=600, ssl_require=True)
 
-# Pokud existuje DATABASE_URL (tj. jsme na Heroku), přepíšeme defaultní nastavení
+# Pokud existuje DATABASE_URL, PŘEPÍŠE defaultní nastavení na PostgreSQL
 if db_from_env:
     DATABASES['default'].update(db_from_env)
 
