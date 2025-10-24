@@ -1,7 +1,6 @@
 import dj_database_url
 import os
 from pathlib import Path
-
 import django_heroku
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -72,6 +71,13 @@ DATABASES = {
         'NAME': str(BASE_DIR / 'db.sqlite3'),
     }
 }
+
+# Získání URL z proměnné prostředí
+db_from_env = dj_database_url.config(conn_max_age=600)
+
+# Pokud existuje DATABASE_URL (tj. jsme na Heroku), přepíšeme defaultní nastavení
+if db_from_env:
+    DATABASES['default'].update(db_from_env)
 
 
 # Password validation
