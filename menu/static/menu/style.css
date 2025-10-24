@@ -55,7 +55,7 @@ h1 {
 .menu_list_ingredients {
     font-size: 14px;
     color: #C8C8C8;
-    display: inline-block;
+    display: block;
     margin-top: 4px;
     width: 320px;
 }
@@ -65,7 +65,7 @@ h1 {
     color: white;
     font-size: 9px;
     padding: 3px 8px;
-    display: inline-block;
+    display: block;
     margin-top: 4px;
     border-radius: 8px;
     font-weight: bold;
